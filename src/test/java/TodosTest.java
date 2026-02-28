@@ -47,7 +47,7 @@ public class TodosTest {
         todos.add(meeting);
 
         Task[] expected = {};
-        Task[] actual = todos.search("no");
+        Task[] actual = todos.search("каша");
         Assertions.assertArrayEquals(expected, actual);
     }
 
@@ -60,8 +60,8 @@ public class TodosTest {
 
         Meeting meeting = new Meeting(
                 555,
-                "Встреча",
                 "Купить торт",
+                "Встреча",
                 "Суббота"
         );
 
@@ -95,6 +95,28 @@ public class TodosTest {
 
         Task[] expected = {simpleTask, meeting};
         Task[] actual = todos.search("Приложение");
+        Assertions.assertArrayEquals(expected, actual);
+    }
+
+    @Test
+    public void shouldSearchReturnOneTaskWhenSingleMatch() {
+        SimpleTask simpleTask = new SimpleTask(5, "Купить хлеб");
+        String[] subtasks = {"Молоко", "Яйца", "Хлеб"};
+        Epic epic = new Epic(55, subtasks);
+        Meeting meeting = new Meeting(
+                555,
+                "Выкатка 3й версии приложения",
+                "Приложение НетоБанка",
+                "Во вторник после обеда"
+        );
+
+        Todos todos = new Todos();
+        todos.add(simpleTask);
+        todos.add(epic);
+        todos.add(meeting);
+
+        Task[] expected = {epic};
+        Task[] actual = todos.search("Хлеб");
         Assertions.assertArrayEquals(expected, actual);
     }
 }

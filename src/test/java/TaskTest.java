@@ -39,7 +39,7 @@ class TaskTest {
         String[] subtasks = {"Молоко", "Яйца", "Хлеб"};
         Epic epic = new Epic(55, subtasks);
 
-        boolean actual = simpleTask.matches("Сыр");
+        boolean actual = epic.matches("Сыр");
 
         Assertions.assertFalse(actual);
     }
